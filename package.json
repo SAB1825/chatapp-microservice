@@ -1,0 +1,35 @@
+{
+  "name": "chatapp",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check-types": "turbo check-types",
+    "dev:server": "turbo -F server dev",
+    "db:push": "turbo -F @chatapp/db db:push",
+    "db:studio": "turbo -F @chatapp/db db:studio",
+    "db:generate": "turbo -F @chatapp/db db:generate",
+    "db:migrate": "turbo -F @chatapp/db db:migrate",
+    "db:start": "turbo -F @chatapp/db db:start",
+    "db:watch": "turbo -F @chatapp/db db:watch",
+    "db:stop": "turbo -F @chatapp/db db:stop",
+    "db:down": "turbo -F @chatapp/db db:down"
+  },
+  "dependencies": {
+    "@chatapp/env": "workspace:*",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@chatapp/config": "workspace:*",
+    "@types/node": "catalog:",
+    "turbo": "^2.8.12",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@10.30.1"
+}
