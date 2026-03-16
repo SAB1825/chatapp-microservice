@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import { defineConfig, env } from "prisma/config";
 
 dotenv.config({
-  path: "../../apps/server/.env",
+  path: "../../services/server/.env",
 });
 
 export default defineConfig({
