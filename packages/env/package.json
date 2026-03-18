@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./server": "./src/server.ts",
-    "./common": "./src/common.ts"
+    "./auth": "./src/auth-service.ts",
+    "./common": "./src/common.ts",
+    "./db" : "./src/db.ts"
   },
   "dependencies": {
     "@t3-oss/env-core": "^0.13.1",

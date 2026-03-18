@@ -10,12 +10,13 @@
     "start": "node dist/index.mjs"
   },
   "dependencies": {
+    "@chatapp/common": "workspace:*",
     "@chatapp/db": "workspace:*",
     "@chatapp/env": "workspace:*",
-    "@chatapp/common": "workspace:*",
     "cors": "^2.8.5",
     "dotenv": "catalog:",
     "express": "^5.1.0",
+    "helmet": "^8.1.0",
     "zod": "catalog:"
   },
   "devDependencies": {

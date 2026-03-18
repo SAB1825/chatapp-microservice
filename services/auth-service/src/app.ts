@@ -1,18 +1,20 @@
-import { env } from "@chatapp/env/server";
 import cors from "cors";
 import express, { type Application } from "express";
+import helmet from "helmet";
 
 export const createApp = (): Application => {
   const app = express();
 
   app.use(
     cors({
-      origin: env.CORS_ORIGIN,
+      origin: "*",
       methods: ["GET", "POST", "OPTIONS"],
     }),
   );
-
+  app.use(helmet)
   app.use(express.json());
+  app.use(express.json())
+  app.use(express.urlencoded({ extended: true }))
 
   app.get("/", (_req, res) => {
     res.status(200).send("OK");
