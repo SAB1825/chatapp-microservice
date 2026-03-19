@@ -1,21 +1,24 @@
 import { createServer } from "http";
 import { createApp } from "./app";
-import { env } from "@chatapp/env/auth";
+import { authEnv } from "@chatapp/env/auth";
 import { logger } from "./utils/logger";
+import { connectAuthDb, closeAuthDb } from "@chatapp/db";
 
 const main = async () => {
   try {
+    await connectAuthDb();
+
     const app = createApp();
-    const PORT = env.AUTH_SERVICE_PORT;
+    const PORT = authEnv.AUTH_SERVICE_PORT;
     const server = createServer(app);
 
     server.listen(PORT, () => {
       logger.info({ PORT }, "AUTH_SERVICE is running");
     });
 
-    const shutdown = () => {
+    const shutdown = async () => {
       logger.info("Shutting down AUTH_SERVICE...");
-      Promise.all([])
+      Promise.all([await closeAuthDb()])
         .catch((error) => {
           logger.error({ error }, "Error in shutting down the AUTH_SERVICE");
         })

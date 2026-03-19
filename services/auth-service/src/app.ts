@@ -1,7 +1,7 @@
 import cors from "cors";
 import express, { type Application } from "express";
 import helmet from "helmet";
-
+import { errorHandler } from "@/middlewares/error.middleware";
 export const createApp = (): Application => {
   const app = express();
 
@@ -11,6 +11,7 @@ export const createApp = (): Application => {
       methods: ["GET", "POST", "OPTIONS"],
     }),
   );
+
   app.use(helmet)
   app.use(express.json());
   app.use(express.json())
@@ -19,6 +20,8 @@ export const createApp = (): Application => {
   app.get("/", (_req, res) => {
     res.status(200).send("OK");
   });
+
+  app.use(errorHandler)
 
   return app;
 };
